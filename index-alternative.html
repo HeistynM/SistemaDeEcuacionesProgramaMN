@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ecuaciones</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.desmos.com/api/v1.8/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Resolución de Ecuaciones</h1>
+        
+        <!-- MENÚ PRINCIPAL -->
+        <div id="main-menu" class="menu-container">
+            <h2 style="color: #a9b1d6; margin-bottom: 30px;">Selecciona el tipo de sistema</h2>
+            
+            <div class="cards-wrapper">
+                <!-- Tarjeta 2x2 -->
+                <div class="card" onclick="showSolver('2x2')">
+                    <div class="card-icon">🧮</div>
+                    <h3>Sistema 2x2</h3>
+                    <p>2 Ecuaciones • 2 Incógnitas (X, Y)</p>
+                    <span class="badge badge-2x2">5 Métodos Disponibles</span>
+                </div>
+                
+                <!-- Tarjeta 3x3 -->
+                <div class="card" onclick="showSolver('3x3')">
+                    <div class="card-icon">📊</div>
+                    <h3>Sistema 3x3</h3>
+                    <p>3 Ecuaciones • 3 Incógnitas (X, Y, Z)</p>
+                    <span class="badge badge-3x3">3 Métodos Disponibles</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- SECCIÓN 2X2 (Oculta al inicio) -->
+        <!-- ============================== -->
+        <div id="solver-2x2" class="solver-section hidden">
+            <button class="back-btn" onclick="showMenu()">← Volver al Menú</button>
+            <h2>Sistema 2x2</h2>
+            
+            <div class="options">
+                <label for="method2x2">Método:</label>
+                <select id="method2x2" class="modern-select">
+                    <option value="grafico">Gráfico</option>
+                    <option value="sustitucion">Sustitución</option>
+                    <option value="igualacion">Igualación</option>
+                    <option value="eliminacion">Eliminación</option>
+                    <option value="cramer">Cramer</option>
+                </select>
+            </div>
+            <div class="equation-inputs">
+                <input type="number" id="a1" value="1">x + <input type="number" id="b1" value="1">y = <input type="number" id="c1" value="2"><br>
+                <input type="number" id="a2" value="1">x + <input type="number" id="b2" value="-1">y = <input type="number" id="c2" value="0">
+            </div>
+            <button onclick="solve2x2()">Resolver 2x2</button>
+            <div id="result2x2" class="result"></div>
+            
+            <div id="procedimiento2x2" class="procedimiento" style="display: none;">
+                <h3>Procedimiento Paso a Paso:</h3>
+                <div id="pasos2x2"></div>
+            </div>
+
+            <div id="graph2x2" style="width: 100%; height: 350px; margin-top: 20px;"></div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- SECCIÓN 3X3 (Oculta al inicio) -->
+        <!-- ============================== -->
+        <div id="solver-3x3" class="solver-section hidden">
+            <button class="back-btn" onclick="showMenu()">← Volver al Menú</button>
+            <h2>Sistema 3x3</h2>
+            
+            <div class="options">
+                <label for="method3x3">Método:</label>
+                <select id="method3x3" class="modern-select">
+                    <option value="eliminacion">Eliminación</option>
+                    <option value="gauss_simple">Gauss Simple</option>
+                    <option value="gauss_jordan">Gauss Jordan</option>
+                </select>
+            </div>
+            <div class="equation-inputs">
+                <input type="number" id="a1_3x3" value="1">x + <input type="number" id="b1_3x3" value="1">y + <input type="number" id="c1_3x3" value="1">z = <input type="number" id="d1_3x3" value="6"><br>
+                <input type="number" id="a2_3x3" value="1">x + <input type="number" id="b2_3x3" value="-1">y + <input type="number" id="c2_3x3" value="1">z = <input type="number" id="d2_3x3" value="2"><br>
+                <input type="number" id="a3_3x3" value="1">x + <input type="number" id="b3_3x3" value="1">y - <input type="number" id="c3_3x3" value="1">z = <input type="number" id="d3_3x3" value="0">
+            </div>
+            <button onclick="solve3x3()">Resolver 3x3</button>
+            <div id="result3x3" class="result"></div>
+
+            <div id="procedimiento3x3" class="procedimiento" style="display: none;">
+                <h3>Procedimiento Paso a Paso:</h3>
+                <div id="pasos3x3"></div>
+            </div>
+
+            <div id="graph3x3" style="width: 100%; height: 350px; margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+<!-- FOOTER / CRÉDITOS -->
+        <div class="creditos-finales">
+            <p class="texto-desarrollado">Desarrollado por</p>
+            <h2 class="texto-nombre">🦇 Heistyn Mazariegos 🏍️</h2>
+            <p class="texto-carne">Carné: 9989-24-6027</p>
+        </div>
+
+    </div> <!-- Este es el cierre del container -->
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
+    <script src="script.js"></script>
+</body>
+</html>

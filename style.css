@@ -1,0 +1,360 @@
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #181a1b 0%, #23272b 100%);
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #f1f1f1;
+    letter-spacing: 0.02em;
+}
+
+
+.container {
+    background: rgba(35, 39, 43, 0.98);
+    padding: 32px 48px;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.45);
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    border: 1.5px solid #282c34;
+    margin-top: 32px;
+    transition: box-shadow 0.3s;
+}
+
+
+h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 8px #000a;
+}
+h2 {
+    color: #b3b3ff;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    margin-top: 0;
+    letter-spacing: 0.03em;
+}
+
+
+.solver-section {
+    margin-bottom: 36px;
+    padding: 28px 18px 24px 18px;
+    border: 1.5px solid #353a40;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #23272b 60%, #181a1b 100%);
+    box-shadow: 0 2px 12px 0 rgba(0,0,0,0.18);
+    transition: box-shadow 0.3s;
+}
+.solver-section:hover {
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.28);
+    border-color: #4b4b7e;
+}
+
+.equation-inputs {
+    margin-bottom: 15px;
+}
+
+
+.equation-inputs input[type="number"] {
+    width: 60px;
+    padding: 10px 8px;
+    margin: 5px 7px;
+    border: 1.5px solid #444;
+    border-radius: 6px;
+    text-align: center;
+    background: #23272b;
+    color: #f1f1f1;
+    font-size: 1.1rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.equation-inputs input[type="number"]:focus {
+    border: 1.5px solid #b3b3ff;
+    box-shadow: 0 0 8px #b3b3ff44;
+}
+
+
+button {
+    background: linear-gradient(90deg, #4b4b7e 0%, #007bff 100%);
+    color: #fff;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px 0 #0004;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+button:hover {
+    background: linear-gradient(90deg, #6a6ad6 0%, #0056b3 100%);
+    box-shadow: 0 4px 16px 0 #0006;
+}
+
+
+.result {
+    margin-top: 20px;
+    padding: 14px 12px;
+    background: linear-gradient(90deg, #23272b 60%, #23274d 100%);
+    border-radius: 8px;
+    min-height: 30px;
+    text-align: left;
+    white-space: pre-wrap;
+    color: #e0e0ff;
+    font-size: 1.08rem;
+    box-shadow: 0 1px 6px 0 #0002;
+    border: 1px solid #353a40;
+}
+
+
+.options label {
+    color: #b3b3ff;
+    font-weight: 500;
+    margin-right: 8px;
+}
+.options select {
+    background: #23272b;
+    color: #f1f1f1;
+    border: 1.5px solid #444;
+    border-radius: 5px;
+    padding: 7px 16px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    transition: border 0.2s;
+}
+.options select:focus {
+    border: 1.5px solid #b3b3ff;
+}
+
+
+#graph2x2, #graph3x3 {
+    background: #181a1b;
+    border-radius: 12px;
+    margin-top: 20px;
+    min-height: 320px;
+    box-shadow: 0 2px 16px 0 #0006;
+    border: 1.5px solid #353a40;
+    overflow: hidden;
+}
+
+/* =========================================
+   DISEÑO MEJORADO PARA MENÚS Y PROCEDIMIENTOS
+   ========================================= */
+
+/* 1. Menús desplegables (Selects) modernos */
+.modern-select {
+    appearance: none; /* Quita la flecha fea por defecto del navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #1c202a; /* Fondo oscuro que combina con tu tema */
+    color: #e0e0e0; /* Letras claras */
+    border: 1px solid #3a4156; /* Borde sutil */
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 200px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    
+    /* Flecha personalizada hecha con SVG */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e0e0e0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem top 50%;
+    background-size: 0.65rem auto;
+}
+
+.modern-select:hover, .modern-select:focus {
+    border-color: #4a90e2; /* Brilla azul al pasar el mouse */
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.4);
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* 2. Cajas de Procedimiento (Estilo Terminal/Pizarra oscura) */
+.procedimiento {
+    background-color: #14171f; /* Fondo muy oscuro, estilo código */
+    padding: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Línea de color a la izquierda para darle un toque especial */
+#procedimiento2x2 {
+    border-left: 5px solid #3b82f6; /* Azul brillante para 2x2 */
+}
+
+#procedimiento3x3 {
+    border-left: 5px solid #10b981; /* Verde esmeralda para 3x3 */
+}
+
+/* Título del procedimiento */
+.procedimiento h3 {
+    margin-top: 0;
+    color: #ffffff; /* Título blanco */
+    font-size: 1.1rem;
+    border-bottom: 1px solid #2a303d;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Texto del desarrollo (Fuente monoespaciada para alinear las matrices) */
+.procedimiento div {
+    font-family: 'Consolas', 'Courier New', Courier, monospace; /* Fuente de programador/matemáticas */
+    white-space: pre-wrap; /* Respeta los saltos de línea */
+    font-size: 15px;
+    line-height: 1.6;
+    color: #a9b1d6; /* Texto color gris azulado claro (no lastima la vista) */
+}
+
+/* =========================================
+   DISEÑO DEL MENÚ PRINCIPAL
+   ========================================= */
+
+/* Clase para ocultar elementos */
+.hidden {
+    display: none !important;
+}
+
+.menu-container {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Para que se adapte en celulares */
+}
+
+.card {
+    background-color: #1c202a;
+    border: 2px solid #3a4156;
+    border-radius: 12px;
+    padding: 30px 20px;
+    width: 260px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #4a90e2;
+    box-shadow: 0 10px 20px rgba(74, 144, 226, 0.2);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+}
+
+.card p {
+    color: #a9b1d6;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Etiquetas que dicen cuántos métodos tiene */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge-2x2 { background-color: #3b82f6; } /* Azul */
+.badge-3x3 { background-color: #10b981; } /* Verde */
+
+/* Botón de volver atrás */
+.back-btn {
+    background-color: transparent;
+    color: #a9b1d6;
+    border: 1px solid #3a4156;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    display: block; /* Lo pone a la izquierda */
+}
+
+.back-btn:hover {
+    background-color: #3a4156;
+    color: #ffffff;
+}
+
+/* =========================================
+   DISEÑO DE LOS CRÉDITOS FINALES (CORREGIDO)
+   ========================================= */
+
+/* Este pequeño código fuerza a la página a apilar las cosas de arriba hacia abajo */
+body {
+    display: flex;
+    flex-direction: column !important; 
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Reducimos márgenes y damos el 100% de ancho para que se centre bien */
+.creditos-finales {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+    font-family: 'Georgia', 'Times New Roman', serif; 
+}
+
+.texto-desarrollado {
+    color: #8c8c8c;
+    font-size: 1.1rem; /* Tamaño más sutil */
+    font-style: italic; 
+    margin: 0;
+}
+
+.texto-nombre {
+    color: #8c8c8c;
+    font-size: 1.8rem; /* Tamaño formal, no exagerado */
+    font-weight: normal;
+    letter-spacing: 1px; 
+    margin: 8px 0;
+}
+
+.texto-carne {
+    color: #8c8c8c; 
+    font-size: 1.1rem; /* Tamaño proporcional */
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
